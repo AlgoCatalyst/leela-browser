@@ -1,0 +1,112 @@
+Leela in the browser 2.0.1
+==========================
+
+Networks of Leela Chess Zero, and a program that runs them in a web browser.
+
+Leela Chess Zero (Lc0) is by the Leela Chess Zero authors and contributors.
+https://lczero.org   https://github.com/LeelaChessZero/lc0
+This program is not affiliated with or endorsed by the Leela Chess Zero project.
+
+License
+-------
+
+GNU General Public License, version 3 or later (the file LICENSE). There is no
+warranty.
+
+The program
+-----------
+
+Its whole source, with everything that builds it, is at
+https://github.com/AlgoCatalyst/leela-browser
+and, in a folder that build.mjs has made, in source.tar.gz beside this file.
+
+Based on leela-uci 1.1.0 by LorenChess, GPL-3.0-or-later:
+https://github.com/Lorenchess/leela-uci
+(commit 54c0976ee78c85b040f8301124e722eea215e997, 21 December 2026)
+
+Changed on 29 and 30 December 2026:
+
+  leela-worker.js   Two networks to choose from, `info` lines with moves and
+                    centipawns as in UCI, three builds of the runtime, a
+                    graphics card that has to start before anything loads for
+                    it, a way back to the processor if it fails later, and an
+                    error for a position or a move that makes no sense.
+  leela-search.js   Lines of moves, proven mates, the moves left, batches and
+                    an exploration factor that grow with the search.
+  leela-net.js      Was a part of leela-worker.js. A pawn that may be taken en
+                    passant in a position without a past, the moves left.
+  leela-files.js    New. Loads the files in parts, checks and keeps them, and
+                    keeps a note about a graphics card that has failed.
+  leela-chess.js    Unchanged.
+  build.mjs, tools/, networks/, test/, runtime.json, README.md
+                    New. tools/make_references.py and tools/compare.html are
+                    based on the tools of leela-uci.
+
+The constants of the search, the way it values moves left and the formula for
+centipawns are those of lc0 0.32.1 (GPL-3.0-or-later).
+
+The networks
+------------
+
+Both are official networks of the Leela Chess Zero project, trained by
+volunteers. The project recommends them at
+https://lczero.org/play/networks/bestnets/
+
+  t3-512   t3-512x15x16h-distill2-swa-03477500.pb.gz
+           https://storage.lczero.org/files/networks-contrib/big-transformers/
+           SHA-256 baa560022c7bd3407d56915bfdf2c9c671175688a6e16b1a14471dbe6b3cdbfd
+
+  t1-256   t1-256x10-distilled-swa-2432500.pb.gz
+           https://storage.lczero.org/files/networks-contrib/
+           SHA-256 bc27a6cae8ad36f2b9a80a6ad9dabb0d6fda25b1e7f481a79bc359e14f563406
+
+No license statement for the networks was found, and the project gives no
+checksums for them. The ones above are those of the files as they were on
+29 December 2026.
+
+The project publishes the games that it trains with under the Open Database
+License (ODbL), and says nothing there about a license for
+the networks:
+https://lczero.org/blog/2021/06/the-importance-of-open-data/
+
+Only their form was changed. build.mjs reads the weights out of the official
+files, rounds them to half precision, and puts them in the order that the
+graphs in networks/ expect. These weights are the same, bit for bit, as in the
+files that lc0 0.32.1 makes with `lc0 leela2onnx --onnx-data-type=f16`.
+
+The graphs are lc0's too, and tools/make_recipe.py has taken the weights out of
+them, except for the small ones of less than 1 KB in half precision. Those are
+still inside: about 33,000 numbers in the graphs of t1-256, and about 12,000 in
+those of t3-512. The graphs of t1-256 also hold a fixed table of lc0's about
+the squares. The f32 graphs of lc0 have weights in full precision. Ours read
+those in half precision and widen them first, with one Cast node for each (142
+and 356), so both graphs of a network share the same weights.
+
+ONNX Runtime Web 1.31.1
+-----------------------
+
+By Microsoft Corporation, MIT license, unchanged from its npm package
+onnxruntime-web: https://github.com/microsoft/onnxruntime/tree/v1.31.1
+Its license and those of what is inside of it: ThirdPartyNotices.txt
+
+  MIT License
+
+  Copyright (c) Microsoft Corporation
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.

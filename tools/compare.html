@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!--
+  Holds the program in a browser against what lc0 itself says (make_references.py).
+  Serve this file beside the folder that build.mjs has made, and open
+
+    compare.html?program=<folder>/leela-worker.js&network=t3-512&references=<references.json>
+
+  By LorenChess (leela-uci 1.1.0). Changed in December 2026: two networks, centipawns.
+-->
+<meta charset="utf-8" />
+<title>Leela in the browser against lc0</title>
+<pre id="says">Loading …</pre>
+<script type="module">
+  const asked = new URLSearchParams(location.search)
+  const show = (what) => (document.getElementById('says').textContent = JSON.stringify(what, null, 2))
+  const worker = new Worker(asked.get('program'))
+  let heard = []
+  let wait
+  worker.onmessage = ({ data }) => {
+    heard.push(data)
+    if (data.startsWith('info string error')) wait.fail(new Error(data))
+    else if (data.startsWith(wait.until)) wait.done(heard)
+  }
+  const ask = (until, ...lines) =>
+    new Promise((done, fail) => {
+      heard = []
+      wait = { until, done, fail }
+      lines.forEach((line) => worker.postMessage(line))
+    })
+  const last = (said, begin) => said.findLast((line) => line.startsWith(begin))
+
+  await ask('uciok', 'uci')
+  const began = performance.now()
+  const ready = await ask('readyok', `setoption name Network value ${asked.get('network')}`, 'isready')
+  const references = await (await fetch(asked.get('references'))).json()
+  const report = {
+    uses: last(ready, 'info string uses'),
+    loadMs: Math.round(performance.now() - began),
+    positions: references.length,
+    sameFirstMove: 0,
+    mostShareOff: 0,
+    mostWdlOff: 0,
+    mostCpOff: 0,
+    worst: [],
+  }
+  const times = []
+  for (const { position, shares, cp, wdl } of references) {
+    const start = performance.now()
+    const said = await ask('bestmove', `position ${position}`, 'go nodes 1')
+    times.push(performance.now() - start)
+    const mine = new Map(
+      last(said, 'info string policy').split(' ').slice(3).map((each) => {
+        const [move, share] = each.split(':')
+        return [move, Number(share)]
+      }),
+    )
+    const info = last(said, 'info depth')
+    const [, myCp] = /score cp (-?\d+)/.exec(info)
+    const myWdl = /wdl (\d+) (\d+) (\d+)/.exec(info).slice(1).map(Number)
+    const theirs = Object.entries(shares)
+    if (theirs.length !== mine.size) throw new Error(`Other moves in ${position}`)
+    const off = Math.max(...theirs.map(([move, share]) => Math.abs(share - mine.get(move))))
+    const best = Math.max(...theirs.map(([, share]) => share))
+    // Two moves can be as good as each other up to lc0's last digit.
+    if (shares[last(said, 'bestmove').split(' ')[1]] > best - 0.0002) report.sameFirstMove++
+    report.mostShareOff = Math.max(report.mostShareOff, off)
+    const wdlOff = Math.max(...wdl.map((each, i) => Math.abs(each - myWdl[i]))) / 1000
+    report.mostWdlOff = Math.max(report.mostWdlOff, wdlOff)
+    const cpOff = Math.abs(cp - Number(myCp))
+    if (Math.abs(cp) < 1000) report.mostCpOff = Math.max(report.mostCpOff, cpOff)
+    report.worst.push({ position, off, wdlOff, cp: [cp, Number(myCp)] })
+  }
+  report.worst = report.worst.sort((a, b) => b.off - a.off).slice(0, 4)
+  times.sort((a, b) => a - b)
+  report.lookMs = { median: times[times.length >> 1], most: times.at(-1) }
+  worker.postMessage('quit')
+  show((window.report = report))
+</script>

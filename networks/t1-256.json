@@ -1,0 +1,47 @@
+{
+  "name": "t1-256",
+  "official": {
+    "address": "https://storage.lczero.org/files/networks-contrib/t1-256x10-distilled-swa-2432500.pb.gz",
+    "bytes": 37118673,
+    "sha256": "bc27a6cae8ad36f2b9a80a6ad9dabb0d6fda25b1e7f481a79bc359e14f563406"
+  },
+  "graphs": {
+    "f16": {
+      "file": "t1-256.f16.onnx",
+      "bytes": 169121,
+      "sha256": "6b12aa6928b6e1ace7b1f3944ed871a98d7dcfd13e0fcedb39e26b5d32059e24"
+    },
+    "f32": {
+      "file": "t1-256.f32.onnx",
+      "bytes": 254137,
+      "sha256": "b509e05b62be9a23120d3179dcb9f38c5b184c156e9621b1294974cc8a3ae200"
+    }
+  },
+  "weights": {
+    "file": "t1-256.weights",
+    "bytes": 40331264,
+    "sha256": "7c3170625f67f3ada52a2ea29831e3d2b4ba4c0d3e1cece67132b8ab6f2bac5c",
+    "parts": [
+      {
+        "bytes": 8388608,
+        "sha256": "29017554736d741a1901beac594ca7627a2a78771c98248c7d04b8be675783b1"
+      },
+      {
+        "bytes": 8388608,
+        "sha256": "7a794af39910523f9c340385688b8195a1e76e4bf5a255bc710b353f72955da5"
+      },
+      {
+        "bytes": 8388608,
+        "sha256": "d05efddcc9e90ce8d08a309f90cf4eb6ad22b879a5e20c8a4e8aa6853f17f725"
+      },
+      {
+        "bytes": 8388608,
+        "sha256": "7b38089ba92482ce645fedbd6280e5406c9760474ae78d7e9d2beb882fa2f783"
+      },
+      {
+        "bytes": 6776832,
+        "sha256": "3c613f5ba687be7aaad03b9b015a99eb0391c1ede52a6e19aaad463be4548e9e"
+      }
+    ]
+  }
+}

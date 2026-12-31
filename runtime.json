@@ -1,0 +1,69 @@
+{
+  "name": "ONNX Runtime Web",
+  "version": "1.31.1",
+  "license": "MIT",
+  "package": {
+    "address": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz",
+    "bytes": 34586352,
+    "sha256": "bdccdb9fbb9ab537247c0c734e9b1d2b1b338b4f2a09faa58f0dc1cfa27c312c"
+  },
+  "notices": {
+    "address": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/ThirdPartyNotices.txt",
+    "file": "ThirdPartyNotices.txt",
+    "bytes": 338088,
+    "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3"
+  },
+  "builds": {
+    "webgpu-jspi": {
+      "script": {
+        "file": "ort.jspi.min.js",
+        "bytes": 70975,
+        "sha256": "442669b71a848351a4af5c0d74506bfc1d55134321e1eb8eca0f032e7c940804"
+      },
+      "module": {
+        "file": "ort-wasm-simd-threaded.jspi.mjs",
+        "bytes": 51321,
+        "sha256": "eeb051cdbdb9f6edd8992cb4f81ad3c94ad01e4d8f767ffb415143e8afc41fc5"
+      },
+      "wasm": {
+        "file": "ort-wasm-simd-threaded.jspi.wasm",
+        "bytes": 17920659,
+        "sha256": "b89a3efceeb6df2ba29a66fef59f48fd7b7c22a62af54c3cfe05e63863a07fd5"
+      }
+    },
+    "webgpu": {
+      "script": {
+        "file": "ort.webgpu.min.js",
+        "bytes": 70811,
+        "sha256": "03f4423bd12fdbf5eb4ffcf6c1a3c471c760e10c2a1533f1ca64f5a7619c7731"
+      },
+      "module": {
+        "file": "ort-wasm-simd-threaded.asyncify.mjs",
+        "bytes": 53457,
+        "sha256": "59cf781530e1a16df2a291d78798e3ec1152467edaec402d6f9599d85047c302"
+      },
+      "wasm": {
+        "file": "ort-wasm-simd-threaded.asyncify.wasm",
+        "bytes": 28747738,
+        "sha256": "ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec"
+      }
+    },
+    "wasm": {
+      "script": {
+        "file": "ort.wasm.min.js",
+        "bytes": 53796,
+        "sha256": "b8a78c408c40da65fdc8ba0846f7b2948e92a4c6d6b23cc8e4165e428ad95443"
+      },
+      "module": {
+        "file": "ort-wasm-simd-threaded.mjs",
+        "bytes": 24738,
+        "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+      },
+      "wasm": {
+        "file": "ort-wasm-simd-threaded.wasm",
+        "bytes": 14848852,
+        "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+      }
+    }
+  }
+}
